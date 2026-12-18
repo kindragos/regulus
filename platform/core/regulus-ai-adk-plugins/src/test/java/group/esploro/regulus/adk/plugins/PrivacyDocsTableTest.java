@@ -25,6 +25,8 @@ class PrivacyDocsTableTest {
 
     private static final Pattern TABLE_ROW = Pattern.compile("^\\|\\s+`([A-Z_]+)`\\s+\\|");
     private static final String DOC_PATH = "documentation/docs/plugins/privacy.md";
+    // The test JVM starts in the module directory; a few levels up reaches the repository root.
+    private static final int MAX_PARENT_HOPS = 8;
 
     @Test
     void theDocsTableListsExactlyEveryBuiltInPattern() throws IOException {
@@ -53,7 +55,7 @@ class PrivacyDocsTableTest {
     private static Set<String> readPatternNamesFromDocs() throws IOException {
         Path dir = Paths.get(System.getProperty("user.dir")).toAbsolutePath();
         Path doc = null;
-        for (int i = 0; i < 8 && dir != null; i++) {
+        for (int i = 0; i < MAX_PARENT_HOPS && dir != null; i++) {
             Path candidate = dir.resolve(DOC_PATH);
             if (Files.isRegularFile(candidate)) {
                 doc = candidate;
